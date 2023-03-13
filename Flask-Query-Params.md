@@ -14,6 +14,7 @@ def some_path():
     ...
 ```
 
+
 ``` ?host=192.168.1.1&port=21```
 
 ```python
