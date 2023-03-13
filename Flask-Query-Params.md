@@ -104,3 +104,37 @@ class QueryParamParser:
         ...
 #'''
 ```
+
+```
+import dataclasses
+
+
+@dataclasses.dataclass()
+class TypeCheck:
+    def __post_init__(self):
+        for (name, field_type) in self.__annotations__.items():
+            if not isinstance(self.__dict__[name], field_type):
+                current_type = type(self.__dict__[name])
+                raise TypeError(f"The field `{name}` was assigned by `{current_type}` instead of `{field_type}`")
+
+
+@dataclasses.dataclass()
+class MyClass(TypeCheck):
+    name: str
+    age: int
+    bio: dict
+
+
+obj1 = MyClass(name="1",age=23,bio={"desc":"i am cool"})
+
+def f(name, age, bio):
+    @dataclasses.dataclass()
+    class Args(TypeCheck):
+        name: str
+        age: int
+        bio: dict
+        
+    print('Executing')
+    
+f(2)
+```
