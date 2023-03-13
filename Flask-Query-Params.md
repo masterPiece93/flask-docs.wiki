@@ -65,7 +65,7 @@ def some_path():
 
 ```
 '''#
-class QueryParams:
+class QueryParamParser:
     """
     USAGE :
     qparams = QueryParams(request)
