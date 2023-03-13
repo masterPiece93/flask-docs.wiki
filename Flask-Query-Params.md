@@ -127,14 +127,13 @@ class MyClass(TypeCheck):
 
 obj1 = MyClass(name="1",age=23,bio={"desc":"i am cool"})
 
+@dataclasses.dataclass()
+class Args(TypeCheck):
+    name: str
+    age: int
+    bio: dict
 def f(name, age, bio):
-    @dataclasses.dataclass()
-    class Args(TypeCheck):
-        name: str
-        age: int
-        bio: dict
-        
-    print('Executing')
+    Args(name,age,bio)
     
-f(2)
+f("ankit",30,{})
 ```
