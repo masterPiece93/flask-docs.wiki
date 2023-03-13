@@ -20,6 +20,7 @@ def some_path():
 class QueryParamParser:
 
     def __init__(self, request) -> None:
+        # Previously : Below two lines were in your main api function :-
         self._host :str =request.args.get("host",type=self.check_host)
         self._port :int =request.args.get("port",type=self.check_port)
     
@@ -27,6 +28,7 @@ class QueryParamParser:
     port = property(fget = lambda self: self._port, doc="Port Property")
     
     def check_host(self,v):
+        """series of checks to be executed on host value. Else 400"""
         host :str = None
         ip_validating_regex :str = "^((25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9]?[0-9])\.){3}(25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9]?[0-9])$"
         try:
@@ -38,6 +40,7 @@ class QueryParamParser:
             abort(400, {'message': 'custom error message to appear in body. Incorrect Format.'})
         return host
     def check_port(self,n):
+        """series of checks to be executed on port value. Else 400"""
         port :int = None
         try:
             port=int(n)
