@@ -13,3 +13,46 @@ def some_path():
     # ... continue code using host & port ...
     ...
 ```
+
+``` ?host=192.168.1.1&port=21```
+
+```python
+class QueryParamParser:
+
+    def __init__(self, request) -> None:
+        self._host :str =request.args.get("host",type=self.check_host)
+        self._port :int =request.args.get("port",type=self.check_port)
+    
+    host = property(fget = lambda self: self._host, doc="Host Property")
+    port = property(fget = lambda self: self._port, doc="Port Property")
+    
+    def check_host(self,v):
+        host :str = None
+        ip_validating_regex :str = "^((25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9]?[0-9])\.){3}(25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9]?[0-9])$"
+        try:
+            host=str(v)
+            assert re.search(ip_validating_regex, v) 'IPv4 format required'
+        except TypeError as e:
+            abort(400, {'message': 'custom error message to appear in body. Incorrect Type.'})
+        except AssertionError as e:
+            abort(400, {'message': 'custom error message to appear in body. Incorrect Format.'})
+        return host
+    def check_port(self,n):
+        port :int = None
+        try:
+            port=int(n)
+            assert port > 0 , 'positive integer required'
+        except TypeError as e:
+            abort(400, {'message': 'custom error message to appear in body. Incorrect Type.'})
+        except AssertionError as e:
+            abort(400, {'message': 'custom error message to appear in body. Invalid value'})
+        return port
+
+@app.route('/some-path')
+def some_path():
+    qparams = QueryParamParser(request)
+    # host will be available as - qparams.host
+    # port will be available as - qparams.port
+    # ... continue code using host & port ...
+    ...
+```
