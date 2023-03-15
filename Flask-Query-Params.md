@@ -11,7 +11,7 @@ def some_path():
     query_param2 = all_query_params.get('name_of_query_param2')
 ```
 
-### Sample query param validation approach [ basic ]
+### Sample query param validation approach [ _basic_ ]
 use this when you have one-line/simple validations on query params OR you want to have them in your main code only .
 
 ``` ?host=192.168.1.1&port=21```
@@ -28,7 +28,7 @@ def some_path():
     ...
 ```
 
-### Sample query param validation approach [ Intermediate ]
+### Sample query param validation approach [ _Intermediate_ ]
 use this when you have many validations on a query param OR you have too. many of them .
 key specs : 
 - Separate validation module
