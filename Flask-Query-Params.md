@@ -1,6 +1,20 @@
 ### Fetching query params from flask request
 
 ``` ?host=192.168.1.1&port=21```
+```python
+from flask import request
+
+@app.route('/some-path')
+def some_path():
+    all_query_params = request.args
+    query_param1 = all_query_params.get('name_of_query_param1')
+    query_param2 = all_query_params.get('name_of_query_param2')
+```
+
+### sample query param validation approach [ basic ]
+use this when you have one-line/simple validations on query params OR you want to have them in your main code only .
+
+``` ?host=192.168.1.1&port=21```
 
 ```python
 
@@ -14,6 +28,12 @@ def some_path():
     ...
 ```
 
+### sample query param validation approach [ Intermediate ]
+use this when you have many validations on a query param OR you have too. many of them .
+key specs : 
+- Separate validation module
+- Immutable result
+- automated raising of 400 BAD REQUEST response
 
 ``` ?host=192.168.1.1&port=21```
 
