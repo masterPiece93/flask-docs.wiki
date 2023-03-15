@@ -61,6 +61,36 @@ def some_path():
     ...
 ```
 
+### Fetching query params from flask request with simple schema check
+
+```python
+import dataclasses
+
+
+@dataclasses.dataclass()
+class TypeCheck:
+    def __post_init__(self):
+        for (name, field_type) in self.__annotations__.items():
+            if not isinstance(self.__dict__[name], field_type):
+                current_type = type(self.__dict__[name])
+                raise TypeError(f"The field `{name}` was assigned by `{current_type}` instead of `{field_type}`")
+
+
+@dataclasses.dataclass()
+class Schema(TypeCheck):
+    host: str
+    port: int
+
+@app.route('/some-path')
+def some_path():
+    Schema(**request.args)
+    ip_validating_regex :str = "^((25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9]?[0-9])\.){3}(25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9]?[0-9])$"
+    check_host = lambda v: v if re.search(ip_validating_regex, v) else abort(400)
+    host :str = request.args.get('host', type=check_host)
+    port :int = request.args.get('port', type=int)
+    # ... continue code using host & port ...
+```
+
 `TODO: futuristic approach : direct sql binding , custom queryparam string parser`
 
 ```
