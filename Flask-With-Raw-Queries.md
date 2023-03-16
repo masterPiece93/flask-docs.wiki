@@ -1,0 +1,2 @@
+- atomic transaction in raw queries
+- CRUD management using raw queries
