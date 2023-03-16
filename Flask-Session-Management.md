@@ -1,0 +1,2 @@
+- client side session management with flask_login
+- server side session management with flask_login , flask_session and Redis
