@@ -1,0 +1,1 @@
+sample project structures for various needs
