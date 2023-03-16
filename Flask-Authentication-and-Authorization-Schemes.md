@@ -1,0 +1,5 @@
+- Basic auth
+- Token auth
+- Oauth
+- Oauth2
+- SSO
