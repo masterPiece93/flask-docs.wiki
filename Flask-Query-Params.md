@@ -28,6 +28,9 @@ def some_path():
     ...
 ```
 
+**NOTE :**
+This approach is - passing validation functions to request.args.get(type=`<valiadtion-function>`) , which is a wrong way .
+request.args.get(_type_) , _type_ is provided by flask for typechecking & coercing to desired type , we are misusing it for validation purpose .
 ### Sample query param validation approach [ _Intermediate_ ]
 use this when you have many validations on a query param OR you have too. many of them .
 key specs : 
