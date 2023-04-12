@@ -30,7 +30,8 @@ def some_path():
 
 **NOTE :**
 This approach is - passing validation functions to request.args.get(type=`<valiadtion-function>`) , which is a wrong way .
-request.args.get(_type_) , _type_ is provided by flask for typechecking & coercing to desired type , we are misusing it for validation purpose .
+In , `request.args.get(_type_)` , _type_ is provided by flask for typechecking & coercing to desired type , we are misusing it for validation purpose .
+
 ### Sample query param validation approach [ _Intermediate_ ]
 use this when you have many validations on a query param OR you have too. many of them .
 key specs : 
@@ -84,6 +85,11 @@ def some_path():
     ...
 ```
 
+**NOTE :**
+This approach is - passing validation functions to request.args.get(type=`<valiadtion-function>`) , which is a wrong way .
+In , `request.args.get(_type_)` , _type_ is provided by flask for typechecking & coercing to desired type , we are misusing it for validation purpose .
+
+
 ### Schema-Based query param validation approach
 
 ``` ?host=192.168.1.1&port=21```
@@ -94,7 +100,7 @@ from pyutils.typecheck import TypeCheck
 
 ip_validating_regex :str = "^((25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9]?[0-9])\.){3}(25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9]?[0-9])$"
 
-@dataclasses.dataclass()
+@dataclasses.dataclass(frozen=True)
 class Schema(TypeCheck):
     host: str
     port: int
