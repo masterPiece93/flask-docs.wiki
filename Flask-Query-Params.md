@@ -83,30 +83,27 @@ def some_path():
 
 ### Schema-Based query param validation approach
 
+``` ?host=192.168.1.1&port=21```
+
 ```python
 import dataclasses
+from pyutils.typecheck import TypeCheck
 
-
-@dataclasses.dataclass()
-class TypeCheck:
-    def __post_init__(self):
-        for (name, field_type) in self.__annotations__.items():
-            if not isinstance(self.__dict__[name], field_type):
-                current_type = type(self.__dict__[name])
-                raise TypeError(f"The field `{name}` was assigned by `{current_type}` instead of `{field_type}`")
-
+ip_validating_regex :str = "^((25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9]?[0-9])\.){3}(25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9]?[0-9])$"
 
 @dataclasses.dataclass()
 class Schema(TypeCheck):
     host: str
     port: int
 
+    host_validator = lambda v: v if re.search(ip_validating_regex, v) else abort(400, {'message': 'Invalid Host', 'code': 'IP_CHECK'})
+
+
 @app.route('/some-path')
 def some_path():
-    Schema(**request.args)
-    ip_validating_regex :str = "^((25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9]?[0-9])\.){3}(25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9]?[0-9])$"
-    check_host = lambda v: v if re.search(ip_validating_regex, v) else abort(400)
-    host :str = request.args.get('host', type=check_host)
-    port :int = request.args.get('port', type=int)
+    qparams = Schema(**request.args)
+    
+    # host = qparams.host # host will be available as - qparams.host
+    # port = qparams.port # port will be available as - qparams.port
     # ... continue code using host & port ...
 ```
